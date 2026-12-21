@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "author": "Uri Shaked",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-st-nucleo-c031c6",
+      "id": "nucleo",
+      "top": -171.97,
+      "left": -240.98,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led4",
+      "top": -99.6,
+      "left": 51.8,
+      "attrs": { "color": "limegreen" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led3",
+      "top": -99.6,
+      "left": 99.8,
+      "attrs": { "color": "blue" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 73.4,
+      "left": 115.2,
+      "attrs": { "color": "green", "xray": "1" }
+    },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": 238.7, "left": -413, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot2", "top": -250.9, "left": -480.2, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot3", "top": -250.9, "left": -374.6, "attrs": {} },
+    { "type": "wokwi-led", "id": "led1", "top": -99.6, "left": 167, "attrs": { "color": "red" } }
+  ],
+  "connections": [
+    [ "$serialMonitor:TX", "nucleo:PA3", "", [] ],
+    [ "$serialMonitor:RX", "nucleo:PA2", "", [] ],
+    [ "led4:C", "nucleo:GND.9", "black", [ "v0" ] ],
+    [ "led3:C", "nucleo:GND.9", "black", [ "v0" ] ],
+    [ "nucleo:PA5", "led4:A", "green", [ "h0" ] ],
+    [ "nucleo:PA6", "led3:A", "green", [ "h0" ] ],
+    [ "pot3:GND", "nucleo:GND.2", "black", [ "v0" ] ],
+    [ "pot3:SIG", "nucleo:PA0", "green", [ "v0" ] ],
+    [ "pot3:VCC", "nucleo:3V3.2", "red", [ "v0" ] ],
+    [ "pot2:GND", "nucleo:GND.2", "black", [ "v0" ] ],
+    [ "pot2:SIG", "nucleo:PA1", "green", [ "v0" ] ],
+    [ "pot2:VCC", "nucleo:3V3.2", "red", [ "v0" ] ],
+    [ "pot1:GND", "nucleo:GND.2", "black", [ "v0" ] ],
+    [ "pot1:VCC", "nucleo:3V3.2", "red", [ "v0" ] ],
+    [ "pot1:SIG", "nucleo:PA4", "green", [ "v0" ] ],
+    [ "btn1:1.l", "nucleo:GND.9", "green", [ "h0" ] ],
+    [ "btn1:2.l", "nucleo:PA7", "green", [ "h0" ] ],
+    [ "led1:C", "nucleo:GND.9", "green", [ "v0" ] ],
+    [ "led1:A", "nucleo:PC7", "green", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
